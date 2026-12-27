@@ -60,7 +60,7 @@ python -m pabot --processes 8 --outputdir results Test
 
 ## CI
 
-Every push and pull request checks the syntax with `--dryrun` and then runs the 26 tests in headless Edge with GitHub Actions.
+Every push and pull request checks the syntax with `--dryrun` and then runs the 26 tests in headless Chrome with GitHub Actions. Locally the default browser is Edge; use `-v BROWSER:Chrome` to change it.
 
 ## Adopted Best Practices
 

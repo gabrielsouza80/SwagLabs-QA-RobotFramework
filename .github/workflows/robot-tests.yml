@@ -23,7 +23,7 @@ jobs:
       - name: Check syntax and keywords without opening the browser
         run: robot --dryrun --output NONE --log NONE --report NONE Test
       - name: Run tests
-        run: robot -d results Test
+        run: robot -d results -v BROWSER:Chrome Test
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v7

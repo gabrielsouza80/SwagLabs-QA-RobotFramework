@@ -35,13 +35,11 @@ ${CredentialsJson}             Resources/Settings/credentials.json
 *** Keywords ***
 Go to Login Page
     IF    ${HEADLESS}
-        ${edge_options}=    Evaluate    sys.modules['selenium.webdriver'].EdgeOptions()    sys, selenium.webdriver
-        Call Method    ${edge_options}    add_argument    --headless
-        Call Method    ${edge_options}    add_argument    --disable-gpu
-        Call Method    ${edge_options}    add_argument    --no-sandbox
-        Call Method    ${edge_options}    add_argument    --disable-dev-shm-usage
-        Call Method    ${edge_options}    add_argument    --window-size\=1920,1080
-        Create Webdriver    Edge    options=${edge_options}
+        ${options}=    Evaluate    getattr(selenium.webdriver, '${BROWSER}Options')()    modules=selenium.webdriver
+        FOR    ${argument}    IN    --headless=new    --disable-gpu    --no-sandbox    --disable-dev-shm-usage    --window-size=1920,1080
+            Call Method    ${options}    add_argument    ${argument}
+        END
+        Create Webdriver    ${BROWSER}    options=${options}
         Go To    ${URL}
     ELSE
         Open Browser    ${URL}    ${BROWSER}
