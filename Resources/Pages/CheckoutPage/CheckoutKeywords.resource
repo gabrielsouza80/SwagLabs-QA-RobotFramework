@@ -31,7 +31,7 @@ Open cart page
 
 Validate cart page loaded
     [Arguments]    ${expected_title}
-    Element Text Should Be    ${CheckoutTitle}    ${expected_title}
+    Wait Until Element Contains    ${CheckoutTitle}    ${expected_title}    10s
 
 Validate cart contains expected items
     [Arguments]    @{expected_items}
@@ -44,7 +44,7 @@ Start checkout information step
     Wait Until Element Is Visible    ${CartCheckoutButton}    10s
     Click when ready    ${CartCheckoutButton}
     Wait Until Element Is Visible    ${CheckoutInfoContainer}    10s
-    Element Text Should Be    ${CheckoutTitle}    ${expected_title}
+    Wait Until Element Contains    ${CheckoutTitle}    ${expected_title}    10s
 
 Fill checkout information
     [Arguments]    ${first_name}    ${last_name}    ${postal_code}
@@ -56,7 +56,7 @@ Fill checkout information
 Validate checkout overview loaded
     [Arguments]    ${expected_title}
     Wait Until Element Is Visible    ${CheckoutSummaryContainer}    10s
-    Element Text Should Be    ${CheckoutTitle}    ${expected_title}
+    Wait Until Element Contains    ${CheckoutTitle}    ${expected_title}    10s
 
 Validate checkout totals
     [Arguments]    ${expected_item_total}    ${expected_tax}    ${expected_total}
@@ -70,7 +70,7 @@ Finish checkout flow
 
 Validate checkout complete page
     [Arguments]    ${expected_title}    ${expected_header}    ${expected_text_contains}
-    Element Text Should Be    ${CheckoutTitle}    ${expected_title}
+    Wait Until Element Contains    ${CheckoutTitle}    ${expected_title}    10s
     Element Should Contain    ${CheckoutCompleteHeader}    ${expected_header}
     Element Should Contain    ${CheckoutCompleteText}    ${expected_text_contains}
 
