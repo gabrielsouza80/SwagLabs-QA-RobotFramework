@@ -22,10 +22,9 @@ jobs:
       - name: Check syntax and keywords without opening the browser
         run: robot --dryrun --output NONE --log NONE --report NONE Test
       - name: Run tests
-        if: github.event_name == 'workflow_dispatch'
         run: robot -d results Test
       - name: Upload report
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: robot-report

@@ -60,7 +60,7 @@ python -m pabot --processes 8 --outputdir results Test
 
 ## CI
 
-Every push checks syntax and keywords with `--dryrun`, without opening the browser. The 26 tests run when the workflow is started manually in the Actions tab.
+Every push and pull request checks the syntax with `--dryrun` and then runs the 26 tests in headless Edge with GitHub Actions.
 
 ## Adopted Best Practices
 
