@@ -27,7 +27,7 @@ Validate HomePage static components
     [Arguments]    ${expected_title}    ${expected_logo}
     Element Text Should Be    ${HomePageTitle}    ${expected_title}
     Element Text Should Be    ${HomePageAppLogo}    ${expected_logo}
-    Page Should Contain Element    ${HomePageTwitterLink}
+    Page Should Contain Element    ${HomePageXLink}
     Page Should Contain Element    ${HomePageFacebookLink}
     Page Should Contain Element    ${HomePageLinkedinLink}
 
@@ -40,7 +40,7 @@ Validate HomePage logo text
     Element Text Should Be    ${HomePageAppLogo}    ${expected_logo}
 
 Validate HomePage social links
-    Page Should Contain Element    ${HomePageTwitterLink}
+    Page Should Contain Element    ${HomePageXLink}
     Page Should Contain Element    ${HomePageFacebookLink}
     Page Should Contain Element    ${HomePageLinkedinLink}
 

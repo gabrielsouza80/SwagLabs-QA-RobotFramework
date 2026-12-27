@@ -10,7 +10,7 @@ ${HomePageActiveSortOption}                           css:span.active_option
 ${HomePageInventoryList}                              css:div.inventory_list
 ${HomePageInventoryItem}                              css:div.inventory_item
 ${HomePageFooterCopy}                                 css:div.footer_copy
-${HomePageTwitterLink}                                css:a[data-test="social-twitter"]
+${HomePageXLink}                                      css:a[data-test="social-x"]
 ${HomePageFacebookLink}                               css:a[data-test="social-facebook"]
 ${HomePageLinkedinLink}                               css:a[data-test="social-linkedin"]
 ${HomePageMenuButton}                                 css:button[id="react-burger-menu-btn"]
