@@ -58,6 +58,10 @@ Parallel (8 processes):
 python -m pabot --processes 8 --outputdir results Test
 ```
 
+## CI
+
+Every push checks syntax and keywords with `--dryrun`, without opening the browser. The 26 tests run when the workflow is started manually in the Actions tab.
+
 ## Adopted Best Practices
 
 - Domain-based separation (Login, HomePage, Components, and Checkout).

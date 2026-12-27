@@ -1,0 +1,32 @@
+name: Robot Framework Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check syntax and keywords without opening the browser
+        run: robot --dryrun --output NONE --log NONE --report NONE Test
+      - name: Run tests
+        if: github.event_name == 'workflow_dispatch'
+        run: robot -d results Test
+      - name: Upload report
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-report
+          path: results/
