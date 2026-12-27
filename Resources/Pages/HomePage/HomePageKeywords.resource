@@ -45,8 +45,7 @@ Validate HomePage social links
     Page Should Contain Element    ${HomePageLinkedinLink}
 
 Open HomePage side menu
-    Click when ready    ${HomePageMenuButton}
-    Wait Until Element Is Visible    ${HomePageMenuLogoutLink}    10s
+    Open menu until visible    ${HomePageMenuButton}    ${HomePageMenuLogoutLink}
 
 Close HomePage side menu
     Wait Until Element Is Visible    ${HomePageMenuCloseButton}    10s

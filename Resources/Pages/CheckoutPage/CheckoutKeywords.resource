@@ -11,8 +11,7 @@ Prepare cart with two default items
     Click when ready    ${CheckoutAddBikeLight}
 
 Reset app state from menu
-    Click when ready    ${HomePageMenuButton}
-    Wait Until Element Is Visible    ${HomePageMenuResetLink}    10s
+    Open menu until visible    ${HomePageMenuButton}    ${HomePageMenuResetLink}
     Click when ready    ${HomePageMenuResetLink}
     Click when ready    ${HomePageMenuCloseButton}
     Wait Until Element Is Not Visible    ${HomePageMenuLogoutLink}    10s

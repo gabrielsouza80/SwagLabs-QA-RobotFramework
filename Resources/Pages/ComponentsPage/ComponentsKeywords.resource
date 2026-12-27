@@ -41,8 +41,7 @@ Validate menu button component
     Wait Until Element Is Visible    ${ComponentMenuButton}    10s
 
 Open menu component
-    Click when ready    ${ComponentMenuButton}
-    Wait Until Element Is Visible    ${ComponentMenuContainer}    10s
+    Open menu until visible    ${ComponentMenuButton}    ${ComponentMenuContainer}
 
 Validate menu container visible
     Wait Until Element Is Visible    ${ComponentMenuContainer}    10s

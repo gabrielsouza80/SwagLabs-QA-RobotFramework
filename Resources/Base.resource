@@ -56,6 +56,17 @@ Click when ready
     [Arguments]    ${locator}
     Wait Until Keyword Succeeds    10s    500ms    Click Element    ${locator}
 
+Open menu until visible
+    [Documentation]    Clica no botão do menu e confirma que abriu. Repete se o clique for ignorado durante a animação.
+    [Arguments]    ${button}    ${expected_element}
+    Wait Until Keyword Succeeds    15s    500ms    Click and expect visible    ${button}    ${expected_element}
+
+Click and expect visible
+    [Arguments]    ${button}    ${expected_element}
+    ${already_open}=    Run Keyword And Return Status    Element Should Be Visible    ${expected_element}
+    IF    not ${already_open}    Click Element    ${button}
+    Wait Until Element Is Visible    ${expected_element}    3s
+
 Load test data file
     [Arguments]    ${file_name}
     ${file_path}=    Set Variable    ${DataFolder}/${file_name}
