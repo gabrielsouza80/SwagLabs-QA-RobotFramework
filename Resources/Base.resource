@@ -51,6 +51,11 @@ Close the login page
     Run Keyword And Ignore Error    Run Keyword If Test Failed    Capture Page Screenshot
     Close Browser
 
+Click when ready
+    [Documentation]    Clica assim que o elemento estiver pronto. Repete se a página o redesenhar entretanto.
+    [Arguments]    ${locator}
+    Wait Until Keyword Succeeds    10s    500ms    Click Element    ${locator}
+
 Load test data file
     [Arguments]    ${file_name}
     ${file_path}=    Set Variable    ${DataFolder}/${file_name}

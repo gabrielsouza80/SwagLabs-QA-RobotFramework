@@ -45,22 +45,23 @@ Validate HomePage social links
     Page Should Contain Element    ${HomePageLinkedinLink}
 
 Open HomePage side menu
-    Click Element    ${HomePageMenuButton}
+    Click when ready    ${HomePageMenuButton}
     Wait Until Element Is Visible    ${HomePageMenuLogoutLink}    10s
 
 Close HomePage side menu
     Wait Until Element Is Visible    ${HomePageMenuCloseButton}    10s
-    Click Element    ${HomePageMenuCloseButton}
+    Click when ready    ${HomePageMenuCloseButton}
+    Wait Until Element Is Not Visible    ${HomePageMenuLogoutLink}    10s
 
 Reset HomePage application state
     Open HomePage side menu
     Wait Until Element Is Visible    ${HomePageMenuResetLink}    10s
-    Click Element    ${HomePageMenuResetLink}
+    Click when ready    ${HomePageMenuResetLink}
     Close HomePage side menu
 
 Logout from HomePage side menu
     Open HomePage side menu
-    Click Element    ${HomePageMenuLogoutLink}
+    Click when ready    ${HomePageMenuLogoutLink}
 
 Sort HomePage products by
     [Arguments]    ${sort_value}
@@ -72,14 +73,14 @@ Validate active sort option
     Element Text Should Be    ${HomePageActiveSortOption}    ${expected_label}
 
 Add two default products from HomePage
-    Click Element    ${HomePageAddBackpack}
-    Click Element    ${HomePageAddBikeLight}
+    Click when ready    ${HomePageAddBackpack}
+    Click when ready    ${HomePageAddBikeLight}
 
 Add backpack from HomePage
-    Click Element    ${HomePageAddBackpack}
+    Click when ready    ${HomePageAddBackpack}
 
 Add bike light from HomePage
-    Click Element    ${HomePageAddBikeLight}
+    Click when ready    ${HomePageAddBikeLight}
 
 Validate HomePage cart badge
     [Arguments]    ${expected_count}
@@ -88,10 +89,10 @@ Validate HomePage cart badge
 
 Click on "Logout"
     Open HomePage side menu
-    Click Element    ${HomePageMenuLogoutLink}
+    Click when ready    ${HomePageMenuLogoutLink}
 
 Click HomePage logout option
-    Click Element    ${HomePageMenuLogoutLink}
+    Click when ready    ${HomePageMenuLogoutLink}
 
 Validate HomePage side menu options
     Page Should Contain Element    ${HomePageMenuInventoryLink}

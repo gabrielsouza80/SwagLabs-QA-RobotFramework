@@ -48,11 +48,11 @@ Login with credentials
 
 Check if you went to the expected page            
     [Arguments]    ${LocatorPageExpected}
-    Page Should Contain Element    ${LocatorPageExpected}
+    Wait Until Page Contains Element    ${LocatorPageExpected}    15s
 
 Check Message
     [Arguments]    ${expected_message}
-    Page Should Contain    ${expected_message}
+    Wait Until Page Contains    ${expected_message}    10s
 
 Login with invalid credentials
     [Arguments]    ${username}    ${password}

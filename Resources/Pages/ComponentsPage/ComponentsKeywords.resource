@@ -31,7 +31,7 @@ Validate cart icon component
     Wait Until Element Is Visible    ${ComponentCartLink}    10s
 
 Open cart from header icon
-    Click Element    ${ComponentCartLink}
+    Click when ready    ${ComponentCartLink}
 
 Return to inventory page
     Go To    ${URL}inventory.html
@@ -41,7 +41,7 @@ Validate menu button component
     Wait Until Element Is Visible    ${ComponentMenuButton}    10s
 
 Open menu component
-    Click Element    ${ComponentMenuButton}
+    Click when ready    ${ComponentMenuButton}
     Wait Until Element Is Visible    ${ComponentMenuContainer}    10s
 
 Validate menu container visible

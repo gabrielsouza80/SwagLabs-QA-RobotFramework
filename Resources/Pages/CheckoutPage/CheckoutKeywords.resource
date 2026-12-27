@@ -7,14 +7,15 @@ Prepare cart with two default items
     Reset app state from menu
     Wait Until Element Is Visible    ${CheckoutAddBackpack}    10s
     Check if you went to the expected page    ${titleInventory}
-    Click Element    ${CheckoutAddBackpack}
-    Click Element    ${CheckoutAddBikeLight}
+    Click when ready    ${CheckoutAddBackpack}
+    Click when ready    ${CheckoutAddBikeLight}
 
 Reset app state from menu
-    Click Element    ${HomePageMenuButton}
+    Click when ready    ${HomePageMenuButton}
     Wait Until Element Is Visible    ${HomePageMenuResetLink}    10s
-    Click Element    ${HomePageMenuResetLink}
-    Click Element    ${HomePageMenuCloseButton}
+    Click when ready    ${HomePageMenuResetLink}
+    Click when ready    ${HomePageMenuCloseButton}
+    Wait Until Element Is Not Visible    ${HomePageMenuLogoutLink}    10s
 
 Open Checkout test session
     Go to Login Page
@@ -26,7 +27,7 @@ Prepare Checkout test case
     Check if you went to the expected page    ${titleInventory}
 
 Open cart page
-    Click Element    ${CheckoutCartLink}
+    Click when ready    ${CheckoutCartLink}
     Wait Until Element Is Visible    ${CartList}    10s
 
 Validate cart page loaded
@@ -42,7 +43,7 @@ Validate cart contains expected items
 Start checkout information step
     [Arguments]    ${expected_title}
     Wait Until Element Is Visible    ${CartCheckoutButton}    10s
-    Click Element    ${CartCheckoutButton}
+    Click when ready    ${CartCheckoutButton}
     Wait Until Element Is Visible    ${CheckoutInfoContainer}    10s
     Element Text Should Be    ${CheckoutTitle}    ${expected_title}
 
@@ -51,7 +52,7 @@ Fill checkout information
     Input Text    ${CheckoutFirstName}    ${first_name}
     Input Text    ${CheckoutLastName}    ${last_name}
     Input Text    ${CheckoutPostalCode}    ${postal_code}
-    Click Element    ${CheckoutContinueButton}
+    Click when ready    ${CheckoutContinueButton}
 
 Validate checkout overview loaded
     [Arguments]    ${expected_title}
@@ -65,7 +66,7 @@ Validate checkout totals
     Element Should Contain    ${CheckoutTotal}    ${expected_total}
 
 Finish checkout flow
-    Click Element    ${CheckoutFinishButton}
+    Click when ready    ${CheckoutFinishButton}
     Wait Until Element Is Visible    ${CheckoutCompleteContainer}    10s
 
 Validate checkout complete page
@@ -75,7 +76,7 @@ Validate checkout complete page
     Element Should Contain    ${CheckoutCompleteText}    ${expected_text_contains}
 
 Go back to products from complete page
-    Click Element    ${CheckoutBackHomeButton}
+    Click when ready    ${CheckoutBackHomeButton}
     Wait Until Element Is Visible    ${titleInventory}    10s
 
 Load Checkout Test Data
