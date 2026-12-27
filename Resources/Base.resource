@@ -39,6 +39,7 @@ Go to Login Page
         Call Method    ${edge_options}    add_argument    --headless
         Call Method    ${edge_options}    add_argument    --disable-gpu
         Call Method    ${edge_options}    add_argument    --no-sandbox
+        Call Method    ${edge_options}    add_argument    --disable-dev-shm-usage
         Call Method    ${edge_options}    add_argument    --window-size\=1920,1080
         Create Webdriver    Edge    options=${edge_options}
         Go To    ${URL}
